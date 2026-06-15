@@ -1,0 +1,202 @@
+/* Reset e Variáveis */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:root {
+    --vermelho-canada: #c0292b;
+    --azul-escuro: #2c3e50;
+    --cinza-fundo: #f4f6f7;
+    --texto: #333333;
+}
+
+body {
+    background-color: var(--cinza-fundo);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+/* Banner Principal */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://unsplash.com') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Estrutura do Painel */
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    gap: 40px;
+}
+
+/* Menu de Abas (Lateral) */
+.sidebar {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    height: fit-content;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar h3 {
+    margin-bottom: 20px;
+    color: var(--azul-escuro);
+    border-bottom: 3px solid var(--cinza-fundo);
+    padding-bottom: 10px;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: var(--cinza-fundo);
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--azul-escuro);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: #e2e7ea;
+    transform: translateX(8px);
+}
+
+.nav-btn.active {
+    background: var(--vermelho-canada);
+    color: white;
+    box-shadow: 0 4px 12px rgba(192, 41, 43, 0.3);
+}
+
+/* Painel Exibidor de Seções */
+.content-panel {
+    flex: 3;
+}
+
+.content-section {
+    display: none; /* Esconde todas as seções por padrão */
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    animation: fadeIn 0.5s ease;
+}
+
+.content-section.active {
+    display: block; /* Mostra apenas a seção ativa */
+}
+
+/* Imagens de Topo Dinâmicas */
+.section-header {
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    position: relative;
+}
+
+.section-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+}
+
+.section-header h2 {
+    color: white;
+    font-size: 2.2rem;
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+/* Background das Imagens */
+.culture-bg { background-image: url('https://unsplash.com'); }
+.edu-bg { background-image: url('https://unsplash.com'); }
+.fashion-bg { background-image: url('https://unsplash.com'); }
+.climate-bg { background-image: url('https://unsplash.com'); }
+
+/* Corpo dos Textos */
+.section-body {
+    padding: 35px;
+}
+
+.section-body h3 {
+    color: var(--vermelho-canada);
+    margin: 25px 0 10px 0;
+    font-size: 1.4rem;
+}
+
+.section-body h3:first-child {
+    margin-top: 0;
+}
+
+.section-body p {
+    margin-bottom: 15px;
+    color: #4a5568;
+}
+
+.section-body ul, .section-body ol {
+    margin-left: 20px;
+    margin-bottom: 20px;
+    color: #4a5568;
+}
+
+.section-body li {
+    margin-bottom: 8px;
+}
+
+/* Animação de Transição */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: var(--azul-escuro);
+    color: white;
+    margin-top: 60px;
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+    }
+}
